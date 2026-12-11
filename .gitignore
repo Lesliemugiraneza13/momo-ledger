@@ -1,0 +1,17 @@
+# The SMS backup has real names and phone numbers: keep it local
+data/raw/*
+
+# Python cache
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Never commit passwords or local settings
+.env
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
