@@ -136,6 +136,7 @@ def parse_sms(body, epoch_ms):
 
     if fee is None:
         fee = 0.0
+    balance = balance if balance is not None else 0.0
 
     # Step 4: build the clean record with the team's field names
     transaction = {
@@ -211,4 +212,5 @@ def main():
         print("  ", tx_type, ":", counts[tx_type])
 
 
-main()
+if __name__ == "__main__":
+    main()
