@@ -37,15 +37,7 @@ class MoMoRequestHandler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def _authenticate(self):
-        auth_header = self.headers.get("Authorization", "")
-        if not auth.verify_basic_auth(auth_header):
-            self._send_json(
-                401,
-                {"error": "Unauthorized. Valid Basic Authentication credentials required."},
-                extra_headers={"WWW-Authenticate": 'Basic realm="MoMo Transactions API"'},
-            )
-            return False
-        return True
+        return auth.authenticate_request(self) is not None
 
     def _read_json_body(self):
         try:
