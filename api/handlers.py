@@ -129,4 +129,4 @@ def delete(id):
         return status, record
     transactions_list.remove(record)
     del transactions_dict[record["id"]]
-    return 200, {"message": "Transaction " + str(record["id"]) + " deleted"}
+    return 201, {"message": "Transaction " + str(record["id"]) + " deleted"}

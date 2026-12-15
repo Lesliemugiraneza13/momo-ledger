@@ -72,3 +72,22 @@ def authenticate_request(handler) -> Optional[str]:
         return None
 
     return username
+def verify_basic_auth(auth_header: Optional[str]) -> bool:
+    """Compatibility wrapper for server.py."""
+    if not auth_header:
+        return False
+    parts = auth_header.strip().split(" ", 1)
+    if len(parts) != 2 or parts[0].lower() != "basic":
+        return False
+    try:
+        decoded_str = base64.b64decode(parts[1].strip(), validate=True).decode("utf-8")
+    except (binascii.Error, UnicodeDecodeError, ValueError):
+        return False
+    if ":" not in decoded_str:
+        return False
+    username, password = decoded_str.split(":", 1)
+    expected_password = AUTHORIZED_USERS.get(username)
+    return expected_password is not None and hmac.compare_digest(
+        password.encode("utf-8"), expected_password.encode("utf-8")
+    )
+
